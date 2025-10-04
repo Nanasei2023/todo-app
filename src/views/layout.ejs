@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    header, footer { background: #f3f3f3; padding: 1rem; border-radius: 6px; }
+    header h1 { margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Todo App</h1>
+    <nav>
+  <a href="/">Home</a>
+  <a href="/register">Register</a>
+  <a href="/login">Login</a>
+
+  <% if (currentUser) { %>
+    <form method="post" action="/logout" style="display:inline;">
+      <button type="submit">Logout</button>
+    </form>
+    <a href="/dashboard">Dashboard</a>
+  <% } %>
+</nav>
+
+  </header>
+
+  <main>
+    <%- body %>
+  </main>
+
+  <footer>
+    <p>&copy; <%= new Date().getFullYear() %> My Todo App</p>
+  </footer>
+</body>
+</html>
